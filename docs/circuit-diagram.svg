@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="680" fill="#ffffff"/>
+
+  <text x="500" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#111">ESP32 Flappy — Circuit Diagram</text>
+  <text x="500" y="56" text-anchor="middle" font-size="13" fill="#555">OLED on I2C (GPIO21 / GPIO22) · 4 buttons to GND · buzzer on GPIO33</text>
+
+  <!-- OLED -->
+  <rect x="40" y="128" width="220" height="220" rx="10" fill="#0d47a1" stroke="#082f6b" stroke-width="2"/>
+  <rect x="58" y="148" width="184" height="120" rx="6" fill="#0a1a2a" stroke="#4dd0e1" stroke-width="2"/>
+  <text x="150" y="205" text-anchor="middle" font-size="15" fill="#4dd0e1" font-family="monospace">SSD1306</text>
+  <text x="150" y="225" text-anchor="middle" font-size="15" fill="#4dd0e1" font-family="monospace">128x64 OLED</text>
+  <text x="150" y="248" text-anchor="middle" font-size="12" fill="#80deea" font-family="monospace">I2C 0x3C</text>
+  <text x="248" y="174" text-anchor="end" font-size="12" fill="#ffffff" font-family="monospace">VCC</text>
+  <text x="248" y="204" text-anchor="end" font-size="12" fill="#ffffff" font-family="monospace">GND</text>
+  <text x="248" y="249" text-anchor="end" font-size="12" fill="#ffffff" font-family="monospace">SDA</text>
+  <text x="248" y="279" text-anchor="end" font-size="12" fill="#ffffff" font-family="monospace">SCL</text>
+  <circle cx="260" cy="170" r="6" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="260" cy="200" r="6" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="260" cy="245" r="6" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="260" cy="275" r="6" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+
+  <!-- OLED wires -->
+  <line x1="266" y1="170" x2="371" y2="170" stroke="#e53935" stroke-width="4" stroke-linecap="round"/>
+  <line x1="266" y1="200" x2="371" y2="200" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+  <line x1="266" y1="245" x2="371" y2="245" stroke="#1e88e5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="266" y1="275" x2="371" y2="275" stroke="#43a047" stroke-width="4" stroke-linecap="round"/>
+  <text x="318" y="160" text-anchor="middle" font-size="10" fill="#e53935" font-family="monospace">3V3</text>
+  <text x="318" y="236" text-anchor="middle" font-size="10" fill="#1e88e5" font-family="monospace">SDA</text>
+  <text x="318" y="266" text-anchor="middle" font-size="10" fill="#43a047" font-family="monospace">SCL</text>
+
+  <!-- ESP32 board -->
+  <rect x="380" y="110" width="240" height="510" rx="12" fill="#1b1b1f" stroke="#3a3a40" stroke-width="2"/>
+  <text x="500" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">ESP32</text>
+  <text x="500" y="356" text-anchor="middle" font-size="14" fill="#b0b0b8">DevKit V1</text>
+  <text x="500" y="600" text-anchor="middle" font-size="12" fill="#8a8a92" font-family="monospace">USB → PC</text>
+
+  <!-- left pads -->
+  <rect x="371" y="164" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="371" y="194" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="371" y="239" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="371" y="269" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <text x="398" y="175" font-size="13" fill="#ffffff" font-family="monospace">3V3</text>
+  <text x="398" y="205" font-size="13" fill="#ffffff" font-family="monospace">GND</text>
+  <text x="398" y="250" font-size="13" fill="#ffffff" font-family="monospace">GPIO21</text>
+  <text x="398" y="280" font-size="13" fill="#ffffff" font-family="monospace">GPIO22</text>
+
+  <!-- right pads -->
+  <rect x="611" y="162" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="611" y="242" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="611" y="322" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="611" y="402" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <rect x="611" y="464" width="18" height="12" rx="2" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <text x="602" y="173" text-anchor="end" font-size="13" fill="#ffffff" font-family="monospace">GPIO25</text>
+  <text x="602" y="253" text-anchor="end" font-size="13" fill="#ffffff" font-family="monospace">GPIO26</text>
+  <text x="602" y="333" text-anchor="end" font-size="13" fill="#ffffff" font-family="monospace">GPIO27</text>
+  <text x="602" y="413" text-anchor="end" font-size="13" fill="#ffffff" font-family="monospace">GPIO32</text>
+  <text x="602" y="475" text-anchor="end" font-size="13" fill="#ffffff" font-family="monospace">GPIO33</text>
+
+  <!-- Button 1 (GPIO25) -->
+  <rect x="792" y="150" width="168" height="62" rx="8" fill="#f5f5f5" stroke="#555555" stroke-width="2"/>
+  <text x="878" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#222222">Button 1</text>
+  <text x="878" y="197" text-anchor="middle" font-size="11" fill="#666666" font-family="monospace">GPIO25</text>
+  <line x1="629" y1="168" x2="787" y2="168" stroke="#fb8c00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="792" cy="168" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="792" cy="192" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <polyline points="792,192 770,192 770,212" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+  <line x1="756" y1="212" x2="784" y2="212" stroke="#111111" stroke-width="3"/>
+  <line x1="761" y1="217" x2="779" y2="217" stroke="#111111" stroke-width="3"/>
+  <line x1="766" y1="222" x2="774" y2="222" stroke="#111111" stroke-width="3"/>
+
+  <!-- Button 2 (GPIO26) -->
+  <rect x="792" y="230" width="168" height="62" rx="8" fill="#f5f5f5" stroke="#555555" stroke-width="2"/>
+  <text x="878" y="258" text-anchor="middle" font-size="15" font-weight="700" fill="#222222">Button 2</text>
+  <text x="878" y="277" text-anchor="middle" font-size="11" fill="#666666" font-family="monospace">GPIO26</text>
+  <line x1="629" y1="248" x2="787" y2="248" stroke="#fb8c00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="792" cy="248" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="792" cy="272" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <polyline points="792,272 770,272 770,292" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+  <line x1="756" y1="292" x2="784" y2="292" stroke="#111111" stroke-width="3"/>
+  <line x1="761" y1="297" x2="779" y2="297" stroke="#111111" stroke-width="3"/>
+  <line x1="766" y1="302" x2="774" y2="302" stroke="#111111" stroke-width="3"/>
+
+  <!-- Button 3 (GPIO27) -->
+  <rect x="792" y="310" width="168" height="62" rx="8" fill="#f5f5f5" stroke="#555555" stroke-width="2"/>
+  <text x="878" y="338" text-anchor="middle" font-size="15" font-weight="700" fill="#222222">Button 3</text>
+  <text x="878" y="357" text-anchor="middle" font-size="11" fill="#666666" font-family="monospace">GPIO27</text>
+  <line x1="629" y1="328" x2="787" y2="328" stroke="#fb8c00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="792" cy="328" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="792" cy="352" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <polyline points="792,352 770,352 770,372" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+  <line x1="756" y1="372" x2="784" y2="372" stroke="#111111" stroke-width="3"/>
+  <line x1="761" y1="377" x2="779" y2="377" stroke="#111111" stroke-width="3"/>
+  <line x1="766" y1="382" x2="774" y2="382" stroke="#111111" stroke-width="3"/>
+
+  <!-- Button 4 (GPIO32) -->
+  <rect x="792" y="390" width="168" height="62" rx="8" fill="#f5f5f5" stroke="#555555" stroke-width="2"/>
+  <text x="878" y="418" text-anchor="middle" font-size="15" font-weight="700" fill="#222222">Button 4</text>
+  <text x="878" y="437" text-anchor="middle" font-size="11" fill="#666666" font-family="monospace">GPIO32</text>
+  <line x1="629" y1="408" x2="787" y2="408" stroke="#fb8c00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="792" cy="408" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="792" cy="432" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <polyline points="792,432 770,432 770,452" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+  <line x1="756" y1="452" x2="784" y2="452" stroke="#111111" stroke-width="3"/>
+  <line x1="761" y1="457" x2="779" y2="457" stroke="#111111" stroke-width="3"/>
+  <line x1="766" y1="462" x2="774" y2="462" stroke="#111111" stroke-width="3"/>
+
+  <!-- Buzzer -->
+  <polyline points="620,470 720,470 720,540 842,540" fill="none" stroke="#fb8c00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="880" cy="540" r="38" fill="#263238" stroke="#111111" stroke-width="2"/>
+  <circle cx="880" cy="540" r="8" fill="#111111"/>
+  <text x="880" y="528" text-anchor="middle" font-size="11" fill="#b0bec5" font-family="monospace">BUZZER</text>
+  <circle cx="842" cy="540" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <circle cx="918" cy="540" r="5" fill="#ffd54f" stroke="#b28704" stroke-width="1.5"/>
+  <text x="852" y="532" font-size="11" fill="#ffffff">+</text>
+  <text x="902" y="532" font-size="11" fill="#ffffff">−</text>
+  <polyline points="918,540 950,540 950,572" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="936" y1="572" x2="964" y2="572" stroke="#111111" stroke-width="3"/>
+  <line x1="941" y1="577" x2="959" y2="577" stroke="#111111" stroke-width="3"/>
+  <line x1="946" y1="582" x2="954" y2="582" stroke="#111111" stroke-width="3"/>
+
+  <!-- Note and legend -->
+  <text x="40" y="384" font-size="12" fill="#555555">Pins without a button can stay empty.</text>
+  <text x="40" y="402" font-size="12" fill="#555555">Any freed GPIO works as a button pin</text>
+  <text x="40" y="420" font-size="12" fill="#555555">if you also add it to CAND_PINS.</text>
+
+  <line x1="40" y1="640" x2="80" y2="640" stroke="#e53935" stroke-width="4" stroke-linecap="round"/>
+  <text x="88" y="644" font-size="12" fill="#444444">3V3 power</text>
+  <line x1="176" y1="640" x2="216" y2="640" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+  <text x="224" y="644" font-size="12" fill="#444444">GND</text>
+  <line x1="282" y1="640" x2="322" y2="640" stroke="#fb8c00" stroke-width="4" stroke-linecap="round"/>
+  <text x="330" y="644" font-size="12" fill="#444444">GPIO signal</text>
+  <line x1="420" y1="640" x2="460" y2="640" stroke="#1e88e5" stroke-width="4" stroke-linecap="round"/>
+  <text x="468" y="644" font-size="12" fill="#444444">I2C SDA</text>
+  <line x1="548" y1="640" x2="588" y2="640" stroke="#43a047" stroke-width="4" stroke-linecap="round"/>
+  <text x="596" y="644" font-size="12" fill="#444444">I2C SCL</text>
+</svg>

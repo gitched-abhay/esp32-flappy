@@ -2,6 +2,12 @@
 
 A small Flappy-style game for an ESP32 dev board, an SSD1306 128x64 OLED and breadboard buttons.
 
+## Circuit diagram
+
+![ESP32 Flappy circuit diagram](docs/circuit-diagram.svg)
+
+A full-size version is in [`docs/circuit-diagram.svg`](docs/circuit-diagram.svg).
+
 ## Hardware
 
 | Part | Connection |
