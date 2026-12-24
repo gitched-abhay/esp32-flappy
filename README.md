@@ -30,7 +30,7 @@ GPIO21 and GPIO22 are used by the OLED. GPIO33 is used by the buzzer. GPIO34 and
 
 - Push the joystick up: the bird goes up.
 - Push the joystick down: the bird goes down.
-- Release the joystick: gravity pulls the bird down, faster and faster (top speed 2.8 px per frame).
+- Release the joystick: gravity pulls the bird down, faster and faster (top speed 2.0 px per frame).
 - Pushing the joystick or pressing a button starts and restarts the game.
 
 The joystick center value is read at boot (normally about 1860). Up reads near 0 and down reads near 4095.

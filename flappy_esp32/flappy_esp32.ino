@@ -18,8 +18,8 @@
 #define JOY_PIN 34
 #define JOY_THRESHOLD 800
 #define JOY_STEP 2.2f
-#define GRAVITY 0.22f
-#define MAX_FALL_VY 2.8f
+#define GRAVITY 0.12f
+#define MAX_FALL_VY 2.0f
 #define JOY_UP_HIGH false  // false: smaller analog value = stick up
 #define PIPE_W 10
 #define PIPE_GAP 26
