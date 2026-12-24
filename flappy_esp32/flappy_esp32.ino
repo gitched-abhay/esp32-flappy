@@ -1,8 +1,10 @@
-// Flappy-style game for ESP32 + SSD1306 128x64 OLED + buttons.
+// Flappy-style game for ESP32 + SSD1306 128x64 OLED + joystick + buttons.
 // OLED: SDA = GPIO21, SCL = GPIO22, address 0x3C
-// Buttons: any breadboard button wired from a GPIO pin to GND works.
-// The game checks these pins at start and uses every pin that rests HIGH
-// (so a pin that is stuck LOW is ignored).
+// Joystick HW-504: up/down output (VRy) -> GPIO34, VCC -> 3V3, GND -> GND.
+// (The left/right output VRx is on GPIO35 and is not used by the game.)
+// Push stick up to go up, push stick down to go down.
+// Rest value is about 1860. Up reads about 0, down reads about 4095.
+// If up/down are swapped, change JOY_UP_HIGH.
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -13,9 +15,10 @@
 #define BIRD_X 20
 #define BIRD_W 8
 #define BIRD_H 7
-#define GRAVITY 0.22f
-#define HOLD_VY -2.0f
-#define MAX_FALL_VY 2.8f
+#define JOY_PIN 34
+#define JOY_THRESHOLD 800
+#define JOY_STEP 2.2f
+#define JOY_UP_HIGH false  // false: smaller analog value = stick up
 #define PIPE_W 10
 #define PIPE_GAP 26
 #define PIPE_SPEED 1.2f
@@ -24,8 +27,8 @@
 // Buzzer: + to GPIO33, - to GND.
 #define BUZZER_PIN 33
 
-// Candidate button pins (21 and 22 are used by the OLED, 33 by the buzzer).
-const int CAND_PINS[] = {0, 2, 4, 5, 12, 13, 14, 15, 16, 17, 18, 19, 23, 25, 26, 27, 32};
+// Candidate button pins (21, 22 = OLED, 33 = buzzer, 34, 35 = joystick).
+const int CAND_PINS[] = {0, 2, 4, 5, 12, 13, 14, 15, 16, 17, 18, 19, 23, 25, 26, 27};
 const int CAND_N = sizeof(CAND_PINS) / sizeof(CAND_PINS[0]);
 bool candReady[CAND_N];
 uint32_t prevMask = 0;
@@ -44,6 +47,8 @@ float birdVy = 0.0f;
 int score = 0;
 int highScore = 0;
 uint32_t lastFrame = 0;
+int joyCenter = 2048;
+int lastDir = 0;
 
 uint32_t readButtons() {
   uint32_t m = 0;
@@ -51,6 +56,14 @@ uint32_t readButtons() {
     if (candReady[i] && digitalRead(CAND_PINS[i]) == LOW) m |= (1UL << i);
   }
   return m;
+}
+
+// Returns -1 for stick up, +1 for stick down, 0 for center.
+int joyDir() {
+  int v = analogRead(JOY_PIN);
+  if (v > joyCenter + JOY_THRESHOLD) return JOY_UP_HIGH ? -1 : 1;
+  if (v < joyCenter - JOY_THRESHOLD) return JOY_UP_HIGH ? 1 : -1;
+  return 0;
 }
 
 int randomGap() {
@@ -97,6 +110,16 @@ void setup() {
   }
   Serial.println();
 
+  pinMode(JOY_PIN, INPUT);
+  long sum = 0;
+  for (int i = 0; i < 20; i++) {
+    sum += analogRead(JOY_PIN);
+    delay(5);
+  }
+  joyCenter = (int)(sum / 20);
+  Serial.print("Joystick center: ");
+  Serial.println(joyCenter);
+
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
     Serial.println("OLED not found");
     while (true) delay(100);
@@ -114,10 +137,10 @@ void drawStart() {
   display.setCursor(16, 12);
   display.print("FLAPPY");
   display.setTextSize(1);
-  display.setCursor(22, 38);
-  display.print("PRESS TO START");
-  display.setCursor(16, 50);
-  display.print("HOLD = UP  RELEASE = DOWN");
+  display.setCursor(10, 38);
+  display.print("MOVE STICK UP / DOWN");
+  display.setCursor(28, 52);
+  display.print("PUSH TO START");
   display.display();
 }
 
@@ -173,13 +196,24 @@ void tick() {
     }
   }
 
+  int dir = joyDir();
+  if (dir != lastDir) {
+    lastDir = dir;
+    Serial.print("JOY ");
+    if (dir < 0) Serial.print("UP");
+    else if (dir > 0) Serial.print("DOWN");
+    else Serial.print("CENTER");
+    Serial.print(" value=");
+    Serial.println(analogRead(JOY_PIN));
+  }
+
   if (state == START) {
-    if (newPress) resetGame();
+    if (newPress || dir != 0) resetGame();
     return;
   }
 
   if (state == OVER) {
-    if (newPress) resetGame();
+    if (newPress || dir != 0) resetGame();
     return;
   }
 
@@ -187,11 +221,12 @@ void tick() {
   if (newPress) {
     beep(2200, 70);  // press beep
   }
-  if (mask != 0) {
-    birdVy = HOLD_VY;  // any button held: bird goes up
+  if (dir < 0) {
+    birdVy = -JOY_STEP;  // stick up: bird goes up
+  } else if (dir > 0) {
+    birdVy = JOY_STEP;   // stick down: bird goes down
   } else {
-    birdVy += GRAVITY;  // no button held: bird falls
-    if (birdVy > MAX_FALL_VY) birdVy = MAX_FALL_VY;
+    birdVy = 0;          // stick in center: bird stays at its height
   }
   birdY += birdVy;
   if (birdY < 0) { birdY = 0; birdVy = 0; }
