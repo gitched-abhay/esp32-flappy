@@ -14,7 +14,8 @@
 #define BIRD_W 8
 #define BIRD_H 7
 #define GRAVITY 0.22f
-#define FLAP_VY -2.4f
+#define HOLD_VY -2.0f
+#define MAX_FALL_VY 2.8f
 #define PIPE_W 10
 #define PIPE_GAP 26
 #define PIPE_SPEED 1.2f
@@ -53,7 +54,8 @@ uint32_t readButtons() {
 }
 
 int randomGap() {
-  return 8 + random(0, SCREEN_H - GROUND_Y - PIPE_GAP - 12);
+  // Gap top can be between 6 and 24, so every pipe gets a different height.
+  return 6 + random(0, 19);
 }
 
 void beep(unsigned int freq, unsigned int ms) {
@@ -114,7 +116,8 @@ void drawStart() {
   display.setTextSize(1);
   display.setCursor(22, 38);
   display.print("PRESS TO START");
-  display.drawRect(BIRD_X, 50, BIRD_W, BIRD_H, SSD1306_WHITE);
+  display.setCursor(16, 50);
+  display.print("HOLD = UP  RELEASE = DOWN");
   display.display();
 }
 
@@ -182,10 +185,14 @@ void tick() {
 
   // PLAYING
   if (newPress) {
-    birdVy = FLAP_VY;
-    beep(2200, 70);  // flap beep
+    beep(2200, 70);  // press beep
   }
-  birdVy += GRAVITY;
+  if (mask != 0) {
+    birdVy = HOLD_VY;  // any button held: bird goes up
+  } else {
+    birdVy += GRAVITY;  // no button held: bird falls
+    if (birdVy > MAX_FALL_VY) birdVy = MAX_FALL_VY;
+  }
   birdY += birdVy;
   if (birdY < 0) { birdY = 0; birdVy = 0; }
   if (birdY + BIRD_H >= GROUND_Y) {

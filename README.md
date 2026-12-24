@@ -25,9 +25,19 @@ Every button works the same way: press to start, flap and restart.
 
 GPIO21 and GPIO22 are used by the OLED. GPIO33 is used by the buzzer.
 
+## Controls
+
+- Hold any button to make the bird go up.
+- Release the button to let the bird go down.
+- Press to start and to restart.
+
+## Pipes
+
+Each pipe has a random gap position (from 6 to 24 pixels from the top), so pipe heights change as you play.
+
 ## Sound
 
-- Flap: 2200 Hz beep, 70 ms.
+- Button press: 2200 Hz beep, 70 ms.
 - Game over: falling tones at 1500, 1100 and 700 Hz.
 
 Buzzer GPIO is set with `#define BUZZER_PIN 33` in the sketch.
