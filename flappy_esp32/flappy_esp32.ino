@@ -18,6 +18,8 @@
 #define JOY_PIN 34
 #define JOY_THRESHOLD 800
 #define JOY_STEP 2.2f
+#define GRAVITY 0.22f
+#define MAX_FALL_VY 2.8f
 #define JOY_UP_HIGH false  // false: smaller analog value = stick up
 #define PIPE_W 10
 #define PIPE_GAP 26
@@ -226,7 +228,8 @@ void tick() {
   } else if (dir > 0) {
     birdVy = JOY_STEP;   // stick down: bird goes down
   } else {
-    birdVy = 0;          // stick in center: bird stays at its height
+    birdVy += GRAVITY;   // stick in center: gravity pulls the bird down
+    if (birdVy > MAX_FALL_VY) birdVy = MAX_FALL_VY;
   }
   birdY += birdVy;
   if (birdY < 0) { birdY = 0; birdVy = 0; }
